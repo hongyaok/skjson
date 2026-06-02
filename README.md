@@ -10,24 +10,6 @@ pip install skjson
 
 ## Quick Start
 
-```python
-import skjson
-from sklearn.linear_model import LinearRegression
-import numpy as np
-
-# Train
-model = LinearRegression().fit(np.array([[1], [2], [3]]), np.array([1, 2, 3]))
-
-# Export
-skjson.save(model, "model.json", feature_names=["x"])
-
-# Load & predict (no sklearn needed)
-predictor = skjson.load("model.json")
-predictions = predictor.predict([[4], [5]])
-```
-
-## Demo
-
 Check out the [demo notebook](demo.ipynb) for an example training a Random Forest on the Iris dataset:
 
 ```python
@@ -50,6 +32,29 @@ skjson.save(clf, 'demo.json')
 # Load and reuse the model
 predictor = skjson.load("demo.json")
 ```
+
+## Support models for conversion
+
+**Linear Models (`sklearn.linear_model`)**
+- `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet`
+- `LogisticRegression`
+
+**Tree-based Models (`sklearn.tree`, `sklearn.ensemble`)**
+- `DecisionTreeClassifier`, `DecisionTreeRegressor`
+- `RandomForestClassifier`, `RandomForestRegressor`
+- `GradientBoostingClassifier`, `GradientBoostingRegressor`
+
+**Support Vector Machines (`sklearn.svm`)**
+- `SVC`, `SVR`, `LinearSVC`
+
+**Neighbors (`sklearn.neighbors`)**
+- `KNeighborsClassifier`, `KNeighborsRegressor`
+
+**Naive Bayes (`sklearn.naive_bayes`)**
+- `GaussianNB`
+
+**Preprocessing (`sklearn.preprocessing`)**
+- `StandardScaler`, `MinMaxScaler`, `LabelEncoder`
 
 ## Future Directions
 
