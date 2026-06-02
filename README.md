@@ -29,8 +29,9 @@ predictions = predictor.predict([[4], [5]])
 ## Future Directions
 
 - Support for scikit-learn `Pipeline` objects and feature unions.
-- Expanded support for more model types and preprocessors.
-- Inference engines in other languages (e.g., JavaScript, Rust, C++).
+- npm package for inference using our json models
+- Support for sklearn.neural_network models
 
 ## Note
-- This project utilised Google Antigravity and Github Copilot. 
+- This project built with Google Gemini and Claude Opus.
+- If you wish to contribute, please contact me. 
