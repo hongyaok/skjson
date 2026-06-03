@@ -2,6 +2,10 @@
 
 Export scikit-learn models to JSON for cross-language inference.
 
+## Related repos
+1. Running inference using npm package: [`skjson-js`](https://github.com/hongyaok/skjson-js)
+2. Check out the [demo](https://skjson-js.vercel.app/)
+
 ## Installation
 
 ```bash
