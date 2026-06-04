@@ -14,7 +14,7 @@ pip install skjson
 
 ## Quick Start
 
-Check out the [demo notebook](demo.ipynb) for an example training a Random Forest on the Iris dataset:
+Check out the [demo notebook](https://github.com/hongyaok/skjson/blob/main/demo/demo.ipynb) for an example training a Random Forest on the Iris dataset:
 
 ```python
 from sklearn.datasets import load_iris

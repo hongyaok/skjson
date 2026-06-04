@@ -27,6 +27,11 @@ htmlcov/
 .coverage
 coverage.xml
 
+# models
+*.json
+*.joblib
+*.onnx
+
 # OS
 Thumbs.db
 Desktop.ini
