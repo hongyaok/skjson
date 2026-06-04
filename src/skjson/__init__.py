@@ -28,6 +28,9 @@ from .deserialize import load, from_json, from_dict
 # Public API — schema
 from .schema import validate_schema
 
+# Public API — converters
+from .converters import joblib_to_json, onnx_to_json
+
 __all__ = [
     "__version__",
     "to_json",
@@ -37,4 +40,6 @@ __all__ = [
     "from_json",
     "from_dict",
     "validate_schema",
+    "joblib_to_json",
+    "onnx_to_json",
 ]

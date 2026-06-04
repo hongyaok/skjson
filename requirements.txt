@@ -1,4 +1,7 @@
 numpy>=1.21
 scikit-learn>=1.0
+joblib>=1.0
+onnx>=1.12
+skl2onnx>=1.14
 pytest>=7.0
 pytest-cov

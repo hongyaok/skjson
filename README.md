@@ -37,7 +37,54 @@ skjson.save(clf, 'demo.json')
 predictor = skjson.load("demo.json")
 ```
 
-## Support models for conversion
+## Convert from Joblib and ONNX
+
+skjson supports converting sklearn models directly from **joblib** and **ONNX** format without the need to load the model in Python first.
+
+### Convert from Joblib
+
+```python
+import skjson
+
+# Convert a joblib-serialized sklearn model to JSON
+skjson.joblib_to_json("model.joblib")
+# → Creates "model.json" in the same directory
+
+# Or specify a custom output path and feature names
+skjson.joblib_to_json(
+    "model.joblib",
+    output_path="output/model.json",
+    feature_names=["sepal_length", "sepal_width", "petal_length", "petal_width"]
+)
+```
+
+### Convert from ONNX
+
+Works with ONNX models exported from sklearn using [`skl2onnx`](https://github.com/onnx/sklearn-onnx):
+
+```python
+import skjson
+
+# Convert an ONNX model to JSON
+skjson.onnx_to_json("model.onnx")
+# → Creates "model.json" in the same directory
+
+# Or specify a custom output path
+skjson.onnx_to_json("model.onnx", output_path="output/model.json")
+```
+
+**Supported ONNX model types** (exported from sklearn via `skl2onnx`):
+
+| ONNX Operator | sklearn Model |
+|---|---|
+| `LinearRegressor` | `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet` |
+| `LinearClassifier` | `LogisticRegression` |
+| `TreeEnsembleClassifier` | `DecisionTreeClassifier`, `RandomForestClassifier` |
+| `TreeEnsembleRegressor` | `DecisionTreeRegressor`, `RandomForestRegressor` |
+| `SVMClassifier` | `SVC`, `LinearSVC` |
+| `SVMRegressor` | `SVR` |
+
+## Supported models for conversion
 
 **Linear Models (`sklearn.linear_model`)**
 - `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet`
