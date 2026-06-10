@@ -42,3 +42,6 @@ Desktop.ini
 !examples/*.json
 Instructions.md
 *.log
+
+
+xtra_tests/*

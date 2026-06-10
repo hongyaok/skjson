@@ -29,15 +29,19 @@ def _serialize_tree_nodes(tree_obj):
     Leaf nodes have left == right == -1.
     """
     nodes = []
+    has_missing_go_to_left = hasattr(tree_obj, "missing_go_to_left")
     for i in range(tree_obj.node_count):
-        nodes.append({
+        node = {
             "id": i,
             "feature": int(tree_obj.feature[i]),
             "threshold": float(tree_obj.threshold[i]),
             "left": int(tree_obj.children_left[i]),
             "right": int(tree_obj.children_right[i]),
             "value": tree_obj.value[i].flatten().tolist(),
-        })
+        }
+        if has_missing_go_to_left:
+            node["missing_go_to_left"] = bool(tree_obj.missing_go_to_left[i])
+        nodes.append(node)
     return nodes
 
 
@@ -53,7 +57,14 @@ def _traverse_tree(nodes, sample):
     """
     node = nodes[0]  # root
     while node["left"] != TREE_LEAF:
-        if sample[node["feature"]] <= node["threshold"]:
+        val = sample[node["feature"]]
+        # Handling missing values (NaNs)
+        if np.isnan(val):
+            if node.get("missing_go_to_left", False):
+                node = nodes[node["left"]]
+            else:
+                node = nodes[node["right"]]
+        elif val <= node["threshold"]:
             node = nodes[node["left"]]
         else:
             node = nodes[node["right"]]
